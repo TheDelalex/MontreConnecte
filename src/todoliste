@@ -1,0 +1,26 @@
+Modele.Montre.Montre        =============
+Modele.Montre.FormeMontre   =============
+Modele.Montre.FondMontre    =============
+
+Modele.Ecran.ChronoEcran    =============
+Modele.Ecran.CoeurEcran     =============
+Modele.Ecran.HeureEcran     =============
+Modele.Ecran.MontreEcran    =============
+
+Modele.Affichage.AnalogueDisplay    A FAIRE PLUS TARD
+Modele.Affichage.DigitalDisplay     =============
+Modele.Affichage.TempsDisplay       =============
+
+Vue.MainWindow
+Vue.MontrePanel
+
+Vue.Display.AnalogueDisplayPanel
+Vue.Display.DigitalDisplayPanel
+
+Vue.Ecran.ChronoEcranPanel
+Vue.Ecran.CoeurEcranPanel
+Vue.Ecran.HeureEcranPanel
+
+Controleur.HeureControleur
+Controleur.MontreControleur
+Controleur.NavigationControleur
