@@ -30,4 +30,4 @@ bin/
 .DS_Store
 
 ### ToDoList ###
-todoliste
+src/todoliste
