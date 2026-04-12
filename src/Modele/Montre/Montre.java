@@ -1,33 +1,30 @@
 package Modele.Montre;
 
 import Modele.Ecran.MontreEcran;
-import Modele.Affichage.TempsDisplay;
+import Modele.Ecran.SettingEcran;
 
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public class Montre {
     // Identité de la montre
     private String nom;
     private FormeMontre forme;
     private FondMontre background;
-    private TempsDisplay type_temps;
 
     // Liste des fonctionnalités
     private ArrayList<MontreEcran> liste_ecran;
     private int activeEcranIndex;
 
-    public Montre(String nom, FormeMontre forme, FondMontre background, TempsDisplay type_temps) {
+    public Montre(String nom, FormeMontre forme, FondMontre background, SettingEcran setting) {
         this.nom = nom;
         this.forme = forme;
         this.background = background;
-        this.type_temps = type_temps;
         this.liste_ecran = new ArrayList<>();
         this.activeEcranIndex = 0;
-    }
 
-    public LocalTime getHeureActuel() {
-        return LocalTime.now();
+        this.addEcran(setting);
     }
 
     // =====================
@@ -44,7 +41,13 @@ public class Montre {
         if (!liste_ecran.contains(ecran)) {
             return;
         }
+        if (liste_ecran.size() == 1) {
+            return;
+        }
         int index = liste_ecran.indexOf(ecran);
+        if (Objects.equals(liste_ecran.get(index).getTitle(), "SettingEcran")) {
+            return;
+        }
 
         liste_ecran.remove(ecran);
 
@@ -61,6 +64,10 @@ public class Montre {
         return liste_ecran.get(activeEcranIndex);
     }
 
+    public String getTitleActiveEcran() {
+        return this.getActiveEcran().getTitle();
+    }
+
     public void nextEcran() {
         if (liste_ecran.size() <= 1) return;
 
@@ -73,4 +80,19 @@ public class Montre {
         activeEcranIndex = (activeEcranIndex-1+liste_ecran.size()) % liste_ecran.size();
     }
 
+    public FondMontre getBackground() {
+        return background;
+    }
+
+    public FormeMontre getForme() {
+        return forme;
+    }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public ArrayList<MontreEcran> getListe_ecran() {
+        return liste_ecran;
+    }
 }

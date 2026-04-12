@@ -4,7 +4,7 @@ import java.awt.*;
 
 public class FormeMontre {
 
-    public enum Forme {
+    public static enum Forme {
         CARRE,
         ROND
     }
@@ -17,5 +17,17 @@ public class FormeMontre {
         this.forme = forme;
         this.taille = taille;
         this.couleur = couleur;
+    }
+
+    public Forme getForme() {
+        return forme;
+    }
+
+    public int getTaille() {
+        return taille;
+    }
+
+    public Color getCouleur() {
+        return couleur;
     }
 }

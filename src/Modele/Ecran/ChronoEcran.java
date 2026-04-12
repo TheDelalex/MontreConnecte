@@ -1,7 +1,7 @@
 package Modele.Ecran;
 
-import java.time.Duration;
-import java.time.Instant;
+import java.time.Duration; // Utile pour effectuer des calculs entre deux Instant
+import java.time.Instant; // Utile pour capturer l'instant présent
 import java.util.ArrayList;
 import java.util.Collections;
 
