@@ -1,9 +1,9 @@
-# A Propos du projet
+# A propos du projet
 Cette application Java simule l'affichage et le comportement d'une montre connecté
 
 # Comment lancer l'application ?
-mkdir -p out
-javac -d out -sourcepath src src/_Main/Main.java
+mkdir -p out  
+javac -d out -sourcepath src src/_Main/Main.java  
 java -cp out _Main.Main
 
 Un dossier out sera crée, puis une compilation des fichiers sera faite (-sourcepath indique au compilateur
