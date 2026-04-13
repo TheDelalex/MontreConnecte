@@ -1,5 +1,6 @@
 package _Main;
 
+import Controleur.ChronoControleur;
 import Controleur.CoeurControleur;
 import Controleur.EcranControleur;
 import Modele.Ecran.*;
@@ -39,6 +40,9 @@ public class Main {
 
             CoeurControleur coeurCtrl = new CoeurControleur((CoeurEcran) coeur, montrePanel::repaint);
             controleurs.add(coeurCtrl);
+
+            ChronoControleur chronoCtrl = new ChronoControleur((ChronoEcran) chrono, montrePanel::repaint);
+            controleurs.add(chronoCtrl);
 
             new Timer(1000, e ->
             {
