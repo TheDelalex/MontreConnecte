@@ -1,0 +1,23 @@
+Application Java simulant l'écran d'une montré connecté.
+
+-- Comment lancer l'application ?
+mkdir -p out
+javac -d out -sourcepath src src/_Main/Main.java
+java -cp out _Main.Main
+
+Un dossier out sera crée, puis une compilation des fichiers sera faite (-sourcepath indique au compilateur
+où se trouve les fichiers).
+Il résoudra les compilations seul à partir de Main.java
+
+-- J'aimerais ajouter un écran de météo sur la montre, comment faire ?
+Il suffit de crée son modèle (sa logique), sa vue (son affichage), son controleur (son lien entre la logique et
+l'affichage) et enfin d'instancier tout ça correctement dans le main
+
+Il est obligatoire d'associer vos fichiers au interface correspondante :
+1. Modèle : MontreEcran
+2. Vue : EcranPanel
+3. Controleur : EcranControleur
+
+Et enfin, dans le main :
+1. Instancié votre modèle et l'ajouter à la liste des écrans de la montre.
+2. Instancié le controleur et l'ajouter à la liste des controleurs de la montre.
