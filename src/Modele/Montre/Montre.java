@@ -25,16 +25,21 @@ public class Montre {
         this.activeEcranIndex = 0;
     }
 
-    // =====================
-    // Gestion des écrans
-    // =====================
 
+    /**
+     * Ajoute un écran à la montre
+     * @param ecran un écran pas ajouté à la montre
+     */
     public void addEcran(MontreEcran ecran) {
         if (!liste_ecran.contains(ecran)) {
             liste_ecran.add(ecran);
         }
     }
 
+    /**
+     * Supprime un écran de la montre
+     * @param ecran un écran ajouté à la montre.
+     */
     public void removeEcran(MontreEcran ecran) {
         if (!liste_ecran.contains(ecran)) {
             return;
@@ -57,21 +62,35 @@ public class Montre {
         }
     }
 
+    /**
+     * Renvoie l'écran actif de la montre
+     * @return l'objet représentant l'écran actif
+     */
     public MontreEcran getActiveEcran() {
         if (liste_ecran.isEmpty()) return null;
         return liste_ecran.get(activeEcranIndex);
     }
 
+    /**
+     * Renvoie le nom de l'écran actif
+     * @return nom de l'écran actif
+     */
     public String getTitleActiveEcran() {
         return this.getActiveEcran().getTitle();
     }
 
+    /**
+     * Passe à l'écran suivant sur la montre
+     */
     public void nextEcran() {
         if (liste_ecran.size() <= 1) return;
         activeEcranIndex = (activeEcranIndex + 1) % liste_ecran.size();
         System.out.println(getTitleActiveEcran());
     }
 
+    /**
+     * Passe à l'écran précédant sur la montre
+     */
     public void previousEcran() {
         if (liste_ecran.size() <= 1) return;
         activeEcranIndex = (activeEcranIndex-1+liste_ecran.size()) % liste_ecran.size();

@@ -13,11 +13,17 @@ public class NavigationControleur {
         this.repaint = repaint;
     }
 
+    /**
+     * Contrôle le passage à l'écran suivant, en actualisant l'affichage
+     */
     public void nextScreen() {
         montre.nextEcran();
         repaint.run();
     }
 
+    /**
+     * Contrôle le passage à l'écran précedent, en actualisant l'affichage
+     */
     public void previousScreen() {
         montre.previousEcran();
         repaint.run();

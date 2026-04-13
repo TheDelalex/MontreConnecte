@@ -32,8 +32,8 @@ public class MontrePanel extends JPanel {
     public MontrePanel(Montre montre, List<EcranControleur> controleurs) {
         this.montre = montre;
         this.controleurs = controleurs;
-        setLayout(null);
-        setOpaque(false);
+        setLayout(null); // On veut placer manuellement
+        setOpaque(false); // On dessinera nous-mêmes sur le JPanel
 
         this.navControleur   = new NavigationControleur(montre, this::repaint);
         this.btnGauche = creerBoutonNav("<", navControleur::previousScreen);
@@ -42,12 +42,21 @@ public class MontrePanel extends JPanel {
         add(btnDroite);
     }
 
+    /**
+     * Redéfinit la taille préférée de la montre pour qu'elle soit dynamique à partie de la taille logique de la
+     * montre.
+     * @return la taille préférée
+     */
     @Override
     public Dimension getPreferredSize() {
         int taille = montre.getForme().getTaille() * 40;
         return new Dimension(taille + MARGIN * 2, taille + MARGIN * 2);
     }
 
+    /**
+     * Méthode appelée quand le panel est affiché pour la première fois ou quand elle est redimensionné
+     * Surcharge de la méthode doLayout de la classe Container car on pose nos éléments manuellement.
+     */
     @Override
     public void doLayout() {
         super.doLayout();
@@ -60,6 +69,11 @@ public class MontrePanel extends JPanel {
         btnDroite.setBounds(bx + taille - BTN_MARGIN_X - BTN_W, cy - BTN_H / 2, BTN_W, BTN_H);
     }
 
+    /**
+     * Surcharge de la méthode paintComponent de la classe JComponent. Elle est appelé à chaque repaint ou à son et
+     * premier affichage et crée l'affichage.
+     * @param g le contexte graphique
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
@@ -86,6 +100,11 @@ public class MontrePanel extends JPanel {
         g2.dispose();
     }
 
+    /**
+     * Appelle la création de l'écran actif de la montre
+     * @param g2 le contexte graphique
+     * @param boitier la forme géométrique de la montre
+     */
     private void paintEcranActif(Graphics2D g2, Shape boitier) {
         for (EcranControleur controleur : controleurs) {
             if (controleur.gere(montre.getActiveEcran())) {
@@ -95,6 +114,14 @@ public class MontrePanel extends JPanel {
         }
     }
 
+    /**
+     * Construit la forme géométrique de la montre
+     * @param forme forme de la montre
+     * @param x Coordonné horizontal où sera placée la montre
+     * @param y Coordonné vertical où sera placée la montre
+     * @param taille taille de la montre
+     * @return
+     */
     private Shape buildBoitierShape(FormeMontre.Forme forme, int x, int y, int taille) {
         return switch (forme) {
             case ROND  -> new java.awt.geom.Ellipse2D.Double(x, y, taille, taille);
@@ -103,6 +130,12 @@ public class MontrePanel extends JPanel {
         };
     }
 
+    /**
+     * Dessine la couleur de fond de la montre
+     * @param g2
+     * @param fond
+     * @param boitier
+     */
     private void paintFond(Graphics2D g2, FondMontre fond, Shape boitier) {
         g2.setPaint(fond.getColor());
         Shape ancienClip = g2.getClip();
@@ -111,6 +144,12 @@ public class MontrePanel extends JPanel {
         g2.setClip(ancienClip);
     }
 
+    /**
+     * Crée l'affichage des boutons de navigation de la montre.
+     * @param label Texte affiché dans le bouton
+     * @param action Action appelée en cas de clic sur le bouton
+     * @return
+     */
     private JButton creerBoutonNav(String label, Runnable action) {
         JButton btn = new JButton(label) {
             private boolean survol = false;
@@ -127,7 +166,7 @@ public class MontrePanel extends JPanel {
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
 
-                // Fond semi-transparent dessiné manuellement — pas de setBackground()
+                // Fond semi-transparent dessiné manuellement
                 g2.setColor(survol ? new Color(0, 0, 0, 180) : new Color(0, 0, 0, 110));
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
 

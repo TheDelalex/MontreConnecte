@@ -21,6 +21,11 @@ public class CoeurEcranPanel extends JPanel implements EcranPanel {
         setOpaque(false); // le fond est géré par MontrePanel
     }
 
+    /**
+     * Dessine l'affichage de compteur de bpm
+     * @param g2 contexte graphique
+     * @param boitier forme géométrique de la montre
+     */
     public void dessiner(Graphics2D g2, Shape boitier) {
         Rectangle b    = boitier.getBounds();
         int cx         = b.x + b.width  / 2;
@@ -31,9 +36,13 @@ public class CoeurEcranPanel extends JPanel implements EcranPanel {
         dessinerBpm(g2, cx, cy, zone);
     }
 
-    // ---------------------------------------------------------------
-    // Icône cœur centrée en (cx, topY), de hauteur ~size
-    // ---------------------------------------------------------------
+    /**
+     * Initialisation du dessin du coeur centré en (cx, topY) de hauteur size
+     * @param g2 contexte graphique
+     * @param cx coordonné horizontal où est centré le cœur
+     * @param topY coordonné vertical où est centré le cœur
+     * @param size taille du cœur
+     */
     private void dessinerCoeur(Graphics2D g2, int cx, int topY, int size) {
         Path2D coeur = construireCoeur(cx, topY, size);
 
@@ -54,6 +63,14 @@ public class CoeurEcranPanel extends JPanel implements EcranPanel {
     // ---------------------------------------------------------------
     // Valeur BPM + label, centrés sous le cœur
     // ---------------------------------------------------------------
+
+    /**
+     * Dessine l'affichage du BPM
+     * @param g2 contexte graphique
+     * @param cx coordonné horizontal où est centé le BPM
+     * @param cy coordonné vertical où est centré le BPM
+     * @param zone référence de taille pour que les éléments graphiques s'adaptent à la taille de la montre
+     */
     private void dessinerBpm(Graphics2D g2, int cx, int cy, int zone) {
         // Valeur numérique
         int taillePolice = zone / 5;
@@ -77,6 +94,13 @@ public class CoeurEcranPanel extends JPanel implements EcranPanel {
     }
 
 
+    /**
+     * Dessine les contours du cœur
+     * @param cx coordonné horizontal où est centré le cœur
+     * @param topY coordonné vertical où est centré le cœur
+     * @param size taille du cœur
+     * @return les contours du cœur
+     */
     private Path2D construireCoeur(int cx, int topY, int size) {
         double tipY = (double) topY + (double) size * 0.95;
 

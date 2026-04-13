@@ -5,6 +5,12 @@ import Vue.EcranPanel;
 import java.awt.*;
 
 public class ChronoEcranPanel implements EcranPanel {
+
+    /**
+     * Dessine l'affichage du Chronomètre
+     * @param g2 contexte graphique
+     * @param boitier forme géométrique de la montre
+     */
     @Override
     public void dessiner(Graphics2D g2, Shape boitier) {
         Rectangle b    = boitier.getBounds();

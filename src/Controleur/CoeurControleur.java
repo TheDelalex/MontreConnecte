@@ -18,6 +18,11 @@ public class CoeurControleur implements EcranControleur{
         this.repaint = repaint;
     }
 
+    /**
+     * Vérifie que le paramètre ecran est une instance de CoeurEcran
+     * @param ecran un écran de la montre
+     * @return boolean
+     */
     public boolean gere(MontreEcran ecran) {
         return ecran instanceof CoeurEcran;
     }

@@ -19,7 +19,6 @@ public class HeureEcran implements MontreEcran {
     private final TimeFormat format;
     private TypeHeure type;
 
-
     public HeureEcran(TimeFormat format, TypeHeure type) {
         if (type == TypeHeure.ANALOGIQUE) { // Une heure analogique ne peut pas être retranscrit en format 24h
             if (format == TimeFormat.H24_SECONDS) {
@@ -42,6 +41,10 @@ public class HeureEcran implements MontreEcran {
         return "Heure";
     }
 
+    /**
+     * Renvoie l'heure actuel
+     * @return l'heure actuel
+     */
     public LocalTime getCurrentTime() {
         return LocalTime.now();
     }
