@@ -31,7 +31,7 @@ Ils implementent tous l'interface EcranPanel
 ## src/Controleur
 Crée le lien entre les vues et leurs modèles
 De même, ils implementent tous EcranControleur
-### src/_Main
+## src/_Main
 Contient le fichier Main.java qui execute le programme.
 
 # J'aimerais ajouter un écran de météo sur la montre, comment faire ?
