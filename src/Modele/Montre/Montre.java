@@ -17,14 +17,12 @@ public class Montre {
     private ArrayList<MontreEcran> liste_ecran;
     private int activeEcranIndex;
 
-    public Montre(String nom, FormeMontre forme, FondMontre background, SettingEcran setting) {
+    public Montre(String nom, FormeMontre forme, FondMontre background) {
         this.nom = nom;
         this.forme = forme;
         this.background = background;
         this.liste_ecran = new ArrayList<>();
         this.activeEcranIndex = 0;
-
-        this.addEcran(setting);
     }
 
     // =====================
@@ -70,14 +68,14 @@ public class Montre {
 
     public void nextEcran() {
         if (liste_ecran.size() <= 1) return;
-
         activeEcranIndex = (activeEcranIndex + 1) % liste_ecran.size();
+        System.out.println(getTitleActiveEcran());
     }
 
     public void previousEcran() {
         if (liste_ecran.size() <= 1) return;
-
         activeEcranIndex = (activeEcranIndex-1+liste_ecran.size()) % liste_ecran.size();
+        System.out.println(getTitleActiveEcran());
     }
 
     public FondMontre getBackground() {

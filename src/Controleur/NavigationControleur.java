@@ -2,7 +2,7 @@ package Controleur;
 
 import Modele.Montre.Montre;
 
-// Classe un peu spéciale car ce n'est pas un écran donc elle n'implemente pas EcranControleur mais elle
+// Classe un peu spéciale car ce n'est pas un écran donc elle n'implémente pas EcranControleur mais elle
 // reste une sorte de controleur de controleur, qui va gérer le switch entre les écrans
 public class NavigationControleur {
     private final Montre montre;
