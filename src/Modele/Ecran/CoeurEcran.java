@@ -18,7 +18,7 @@ public class CoeurEcran implements MontreEcran {
     }
 
     public void setBpm(int bpm) {
-        if (bpm < 0) throw new IllegalArgumentException("Le BPM doit être positifi");
+        if (bpm < 0) throw new IllegalArgumentException("Le BPM doit être positif");
         this.bpm = bpm;
     }
 

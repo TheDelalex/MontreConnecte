@@ -16,7 +16,7 @@ public class HeureEcran implements MontreEcran {
         H12_SECONDS     // 02:35:22 PM
     }
 
-    private TimeFormat format;
+    private final TimeFormat format;
     private TypeHeure type;
 
 

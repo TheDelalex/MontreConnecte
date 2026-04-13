@@ -17,7 +17,6 @@ public class ChronoEcran implements MontreEcran {
         this.laps = new ArrayList<>();
     }
 
-
     public String getTitle() { return "Chronomètre"; }
 
     public void start() {
