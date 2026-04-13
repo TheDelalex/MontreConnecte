@@ -60,10 +60,6 @@ public class CoeurEcranPanel extends JPanel implements EcranPanel {
         g2.draw(coeur);
     }
 
-    // ---------------------------------------------------------------
-    // Valeur BPM + label, centrés sous le cœur
-    // ---------------------------------------------------------------
-
     /**
      * Dessine l'affichage du BPM
      * @param g2 contexte graphique
