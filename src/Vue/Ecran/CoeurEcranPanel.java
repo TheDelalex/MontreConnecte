@@ -8,6 +8,7 @@ import java.awt.geom.*;
 
 public class CoeurEcranPanel extends JPanel implements EcranPanel {
 
+    // Couleur du coeur
     private static final Color COULEUR_COEUR = new Color(220, 50,  80);
     private static final Color COULEUR_COEUR_ALT = new Color(255, 110, 130);
     private static final Color COULEUR_TEXTE = Color.WHITE;
@@ -20,13 +21,6 @@ public class CoeurEcranPanel extends JPanel implements EcranPanel {
         setOpaque(false); // le fond est géré par MontrePanel
     }
 
-    /**
-     * Dessine le contenu de l'écran dans la zone délimitée par la shape du boîtier.
-     * Appelé par MontrePanel après avoir appliqué un clip sur la shape.
-     *
-     * @param g2      contexte graphique (antialiasing déjà activé par MontrePanel)
-     * @param boitier shape géométrique du boîtier, fournie par MontrePanel
-     */
     public void dessiner(Graphics2D g2, Shape boitier) {
         Rectangle b    = boitier.getBounds();
         int cx         = b.x + b.width  / 2;
@@ -42,12 +36,6 @@ public class CoeurEcranPanel extends JPanel implements EcranPanel {
     // ---------------------------------------------------------------
     private void dessinerCoeur(Graphics2D g2, int cx, int topY, int size) {
         Path2D coeur = construireCoeur(cx, topY, size);
-
-        // Ombre portée
-        g2.setColor(new Color(0, 0, 0, 55));
-        g2.translate(2, 3);
-        g2.fill(coeur);
-        g2.translate(-2, -3);
 
         // Remplissage dégradé haut→bas
         Rectangle2D bb = coeur.getBounds2D();
@@ -88,9 +76,7 @@ public class CoeurEcranPanel extends JPanel implements EcranPanel {
                 cy + zone * 3 / 10 + tailleLabel + 3);
     }
 
-    // ---------------------------------------------------------------
-    // Construit le Path2D d'un cœur via courbes
-    // ---------------------------------------------------------------
+
     private Path2D construireCoeur(int cx, int topY, int size) {
         double tipY = (double) topY + (double) size * 0.95;
 
