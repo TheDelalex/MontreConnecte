@@ -111,10 +111,6 @@ public class MontrePanel extends JPanel {
         g2.setClip(ancienClip);
     }
 
-    // ---------------------------------------------------------------
-    // Bouton avec fond semi-transparent dessiné à la main pour éviter
-    // les artefacts Swing lors des repaint() (fond bleu système)
-    // ---------------------------------------------------------------
     private JButton creerBoutonNav(String label, Runnable action) {
         JButton btn = new JButton(label) {
             private boolean survol = false;
@@ -130,7 +126,6 @@ public class MontrePanel extends JPanel {
             @Override
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
-                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
 
                 // Fond semi-transparent dessiné manuellement — pas de setBackground()
                 g2.setColor(survol ? new Color(0, 0, 0, 180) : new Color(0, 0, 0, 110));
@@ -149,7 +144,7 @@ public class MontrePanel extends JPanel {
         };
 
         btn.setFont(new Font("SansSerif", Font.BOLD, 14));
-        btn.setOpaque(false);          // Swing ne peint pas le fond — on le fait nous-mêmes
+        btn.setOpaque(false); // Swing ne peint pas le fond — on le fait nous-mêmes
         btn.setContentAreaFilled(false); // désactive le remplissage Swing
         btn.setBorderPainted(false);
         btn.setFocusPainted(false);
