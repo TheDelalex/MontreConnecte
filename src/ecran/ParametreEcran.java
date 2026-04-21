@@ -22,6 +22,15 @@ public class ParametreEcran implements Ecran, RepaintAware {
             Color.WHITE, Color.LIGHT_GRAY, Color.DARK_GRAY, Color.BLACK
     };
 
+    // Paires de couleurs pour les dégradés [couleur1, couleur2]
+    private static final Color[][] GRADIENTS_FOND = {
+            { Color.BLUE,    Color.BLACK  },
+            { Color.MAGENTA, Color.BLUE   },
+            { Color.ORANGE,  Color.RED    },
+            { Color.CYAN,    Color.BLUE   },
+            { Color.PINK,    Color.MAGENTA},
+    };
+
     public ParametreEcran(Montre montre) {
         this.montre = montre;
         this.panel  = construirePanel();
@@ -38,11 +47,16 @@ public class ParametreEcran implements Ecran, RepaintAware {
         repaint.run();
     }
 
+    // ----------------------------------------------------------------
+    // Construction du panel
+    // ----------------------------------------------------------------
+
     private JPanel construirePanel() {
         JPanel contenu = new JPanel() {
             @Override
             protected void paintComponent(Graphics g) {
                 Graphics2D g2 = (Graphics2D) g.create();
+                g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
                 g2.setColor(new Color(255, 255, 255, 80));
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 16, 16);
                 g2.dispose();
@@ -51,12 +65,11 @@ public class ParametreEcran implements Ecran, RepaintAware {
         contenu.setLayout(new BoxLayout(contenu, BoxLayout.Y_AXIS));
         contenu.setOpaque(false);
 
-        // Boitier
+        // --- Boîtier ---
         contenu.add(creerLabel("BOÎTIER"));
 
         JPanel ligneForme = new JPanel(new FlowLayout(FlowLayout.CENTER));
         ligneForme.setOpaque(false);
-        ligneForme.add(new JLabel("Forme :"));
         JButton btnRond  = new JButton("Rond");
         JButton btnCarre = new JButton("Carré");
         btnRond.setFocusable(false);
@@ -69,10 +82,19 @@ public class ParametreEcran implements Ecran, RepaintAware {
         ligneForme.add(btnCarre);
         contenu.add(ligneForme);
 
-        contenu.add(creerLigneCouleurs("Fond :",  COULEURS_FOND,  false));
-        contenu.add(creerLigneCouleurs("Cadre :", COULEURS_CADRE, true));
+        // Couleurs unies du fond
+        contenu.add(creerLabel("Fond"));
+        contenu.add(creerLigneCouleurs(COULEURS_FOND, false));
 
-        // Ecran actif
+        // Dégradés du fond
+        contenu.add(creerLabel("Dégradés"));
+        contenu.add(creerLigneGradients());
+
+        // Couleurs du cadre
+        contenu.add(creerLabel("Cadre"));
+        contenu.add(creerLigneCouleurs(COULEURS_CADRE, true));
+
+        // --- Écrans actifs ---
         contenu.add(creerLabel("ÉCRANS ACTIFS"));
         for (Ecran e : montre.getEcrans()) {
             if (e == this) continue;
@@ -89,24 +111,21 @@ public class ParametreEcran implements Ecran, RepaintAware {
         scroll.getVerticalScrollBar().setPreferredSize(new Dimension(4, 0));
         scroll.getVerticalScrollBar().setUnitIncrement(12);
 
-        // Root avec doLayout inscrit dans le cercle
+        // --- Root avec doLayout inscrit dans le cercle ---
         JPanel root = new JPanel(null) {
             @Override
             public void doLayout() {
-                int w = getWidth();
-                int h = getHeight();
-                int r = Math.min(w, h) / 2;
-
+                int w        = getWidth();
+                int h        = getHeight();
+                int r        = Math.min(w, h) / 2;
                 int contenuW = (int)(w * 0.65);
-                int demi = contenuW / 2;
-                int d = (int) Math.sqrt(Math.max(0, (long)r*r - (long)demi*demi));
-                int offsetY = r - d + 6;
-
-                int x = (w - contenuW) / 2;
-                int hauteurDispo = h - offsetY * 2;
+                int demi     = contenuW / 2;
+                int d        = (int) Math.sqrt(Math.max(0, (long)r*r - (long)demi*demi));
+                int offsetY  = r - d + 6;
+                int x              = (w - contenuW) / 2;
+                int hauteurDispo   = h - offsetY * 2;
                 int hauteurContenu = Math.min(contenu.getPreferredSize().height, hauteurDispo);
-                int y = offsetY + (hauteurDispo - hauteurContenu) / 2;
-
+                int y              = offsetY + (hauteurDispo - hauteurContenu) / 2;
                 scroll.setBounds(x, y, contenuW, hauteurContenu);
             }
         };
@@ -115,6 +134,9 @@ public class ParametreEcran implements Ecran, RepaintAware {
         return root;
     }
 
+    // ----------------------------------------------------------------
+    // Composants
+    // ----------------------------------------------------------------
 
     private JLabel creerLabel(String texte) {
         JLabel l = new JLabel(texte);
@@ -125,12 +147,9 @@ public class ParametreEcran implements Ecran, RepaintAware {
         return l;
     }
 
-    private JPanel creerLigneCouleurs(String label, Color[] couleurs, boolean cadre) {
+    private JPanel creerLigneCouleurs(Color[] couleurs, boolean cadre) {
         JPanel ligne = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 2));
         ligne.setOpaque(false);
-        JLabel l = new JLabel(label);
-        l.setForeground(Color.BLACK);
-        ligne.add(l);
         for (Color c : couleurs) {
             JButton btn = new JButton();
             btn.setBackground(c);
@@ -141,6 +160,31 @@ public class ParametreEcran implements Ecran, RepaintAware {
                 if (cadre) montre.getForme().setCouleur(c);
                 else       montre.getFond().setCouleur(c);
             }));
+            ligne.add(btn);
+        }
+        return ligne;
+    }
+
+    private JPanel creerLigneGradients() {
+        JPanel ligne = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 2));
+        ligne.setOpaque(false);
+        for (Color[] paire : GRADIENTS_FOND) {
+            // Bouton avec dégradé dessiné manuellement
+            JButton btn = new JButton() {
+                @Override
+                protected void paintComponent(Graphics g) {
+                    Graphics2D g2 = (Graphics2D) g.create();
+                    g2.setPaint(new GradientPaint(0, 0, paire[0], getWidth(), getHeight(), paire[1]));
+                    g2.fillRect(0, 0, getWidth(), getHeight());
+                    g2.dispose();
+                }
+            };
+            btn.setPreferredSize(new Dimension(28, 18));
+            btn.setFocusable(false);
+            btn.setBorderPainted(false);
+            btn.setContentAreaFilled(false);
+            btn.addActionListener(e -> appliquerEtSauvegarder(
+                    () -> montre.getFond().setGradient(paire[0], paire[1])));
             ligne.add(btn);
         }
         return ligne;

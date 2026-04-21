@@ -186,7 +186,13 @@ public class MontrePanel extends JPanel {
      * @param boitier boitier de la montre
      */
     private void peindreFond(Graphics2D g2, FondMontre fond, Shape boitier) {
-        g2.setPaint(fond.getCouleur());
+        Rectangle b = boitier.getBounds();
+        if (fond.isGradient()) {
+            g2.setPaint(new GradientPaint(b.x, b.y, fond.getCouleur(),
+                    b.x + b.width, b.y+b.height, fond.getCouleur2()));
+        } else {
+            g2.setPaint(fond.getCouleur());
+        }
         Shape ancienClip = g2.getClip();
         g2.setClip(boitier);
         g2.fill(boitier);
@@ -194,7 +200,7 @@ public class MontrePanel extends JPanel {
     }
 
     /**
-     * Injecte le repaint de la montre à ecran si il implémente RepaintAware
+     * Injecte le repaint de la montre à ecran s'il implémente RepaintAware
      * @param e un écran
      */
     private void injecterRepaint(Ecran e) {
