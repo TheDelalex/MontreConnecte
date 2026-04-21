@@ -1,11 +1,11 @@
 #Configuration de la montre connectée
-#Tue Apr 21 12:11:28 CEST 2026
-cadre.b=0
+#Tue Apr 21 13:27:26 CEST 2026
+cadre.b=255
 cadre.g=255
 cadre.r=0
 ecrans.inactifs=
-fond.b=175
-fond.g=175
+fond.b=255
+fond.g=0
 fond.r=255
 format.heure=H12_SECONDES
-forme=ROND
+forme=CARRE

@@ -69,10 +69,6 @@ public class MontrePanel extends JPanel {
         if (ecranCourant != null) ecranCourant.onActivation();
     }
 
-    // ----------------------------------------------------------------
-    // Rafraîchissement
-    // ----------------------------------------------------------------
-
     public void rafraichir() {
         Ecran actif = montre.getEcranActif();
 
@@ -89,10 +85,6 @@ public class MontrePanel extends JPanel {
         revalidate();
         repaint();
     }
-
-    // ----------------------------------------------------------------
-    // Layout
-    // ----------------------------------------------------------------
 
     @Override
     public Dimension getPreferredSize() {
@@ -185,34 +177,15 @@ public class MontrePanel extends JPanel {
     // ----------------------------------------------------------------
 
     private JButton creerBoutonNav(String label, Runnable action) {
-        JButton btn = new JButton(label) {
-            private boolean survol = false;
-            {
-                addMouseListener(new MouseAdapter() {
-                    public void mouseEntered(MouseEvent e) { survol = true;  repaint(); }
-                    public void mouseExited (MouseEvent e) { survol = false; repaint(); }
-                });
-            }
-            @Override
-            protected void paintComponent(Graphics g) {
-                Graphics2D g2 = (Graphics2D) g.create();
-                g2.setColor(survol ? new Color(0, 0, 0, 180) : new Color(0, 0, 0, 110));
-                g2.fillRoundRect(0, 0, getWidth(), getHeight(), 8, 8);
-                g2.setColor(Color.WHITE);
-                g2.setFont(getFont());
-                FontMetrics fm = g2.getFontMetrics();
-                g2.drawString(getText(),
-                        (getWidth()  - fm.stringWidth(getText())) / 2,
-                        (getHeight() - fm.getHeight()) / 2 + fm.getAscent());
-                g2.dispose();
-            }
-        };
+        JButton btn = new JButton(label);
         btn.setFont(new Font("SansSerif", Font.BOLD, 14));
-        btn.setOpaque(false);
-        btn.setContentAreaFilled(false);
+        btn.setForeground(Color.WHITE);
+        btn.setBackground(new Color(50,50,50));
+        btn.setOpaque(true);
+        btn.setFocusable(false);
         btn.setBorderPainted(false);
-        btn.setFocusPainted(false);
-        btn.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        // On supprime la marge par défaut de Swing pour que le texte puisse s'afficher
+        btn.setMargin(new Insets(0,0,0,0));
         btn.addActionListener(e -> action.run());
         return btn;
     }
