@@ -50,10 +50,14 @@ public class MontrePanel extends JPanel {
         activerEcranActif();
     }
 
+    /**
+     * Gère la partie visuelle d'une navigation dans la montre
+     * @param direction indique si on avance (+1) ou si on recule (-1)
+     */
     private void naviguer(int direction) {
         Ecran avant = montre.getEcranActif();
         if (direction > 0) montre.ecranSuivant();
-        else               montre.ecranPrecedent();
+        else montre.ecranPrecedent();
         Ecran apres = montre.getEcranActif();
 
         if (avant != apres) {
@@ -64,11 +68,17 @@ public class MontrePanel extends JPanel {
         rafraichir();
     }
 
+    /**
+     * Active l'écran actif
+     */
     private void activerEcranActif() {
         ecranCourant = montre.getEcranActif();
         if (ecranCourant != null) ecranCourant.onActivation();
     }
 
+    /**
+     * Rafraichit l'affichage de l'écran actif
+     */
     public void rafraichir() {
         Ecran actif = montre.getEcranActif();
 
@@ -86,12 +96,19 @@ public class MontrePanel extends JPanel {
         repaint();
     }
 
+    /**
+     * Indique la taille souhaité à Swing
+     * @return une Dimension représentant la taille voulu
+     */
     @Override
     public Dimension getPreferredSize() {
         int taille = montre.getForme().getTaille() * 40;
         return new Dimension(taille + MARGIN * 2, taille + MARGIN * 2);
     }
 
+    /**
+     * Mets en place le layout de la montre
+     */
     @Override
     public void doLayout() {
         super.doLayout();
@@ -108,16 +125,14 @@ public class MontrePanel extends JPanel {
         }
     }
 
-    // ----------------------------------------------------------------
-    // Dessin
-    // ----------------------------------------------------------------
-
+    /**
+     * Dessine la montre.
+     * @param g contexte graphique
+     */
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         Graphics2D g2 = (Graphics2D) g.create();
-        g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,      RenderingHints.VALUE_ANTIALIAS_ON);
-        g2.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
 
         FormeMontre forme  = montre.getForme();
         FondMontre  fond   = montre.getFond();
@@ -149,6 +164,14 @@ public class MontrePanel extends JPanel {
         g2.dispose();
     }
 
+    /**
+     * Construit la forme de la montre
+     * @param forme forme géométrique
+     * @param x abscisse
+     * @param y ordonnée
+     * @param taille taille de la montre
+     * @return
+     */
     private Shape construireBoitier(FormeMontre.Forme forme, int x, int y, int taille) {
         return switch (forme) {
             case ROND  -> new java.awt.geom.Ellipse2D.Double(x, y, taille, taille);
@@ -156,6 +179,12 @@ public class MontrePanel extends JPanel {
         };
     }
 
+    /**
+     * Peind le fond de la montre
+     * @param g2 contexte graphique
+     * @param fond couleur de fond
+     * @param boitier boitier de la montre
+     */
     private void peindreFond(Graphics2D g2, FondMontre fond, Shape boitier) {
         g2.setPaint(fond.getCouleur());
         Shape ancienClip = g2.getClip();
@@ -164,18 +193,20 @@ public class MontrePanel extends JPanel {
         g2.setClip(ancienClip);
     }
 
-    // ----------------------------------------------------------------
-    // Injection repaint
-    // ----------------------------------------------------------------
-
+    /**
+     * Injecte le repaint de la montre à ecran si il implémente RepaintAware
+     * @param e un écran
+     */
     private void injecterRepaint(Ecran e) {
         if (e instanceof RepaintAware) ((RepaintAware) e).setRepaint(this::rafraichir);
     }
 
-    // ----------------------------------------------------------------
-    // Boutons de navigation
-    // ----------------------------------------------------------------
-
+    /**
+     * Crée les boutons de navigation
+     * @param label texte dans le bouton
+     * @param action action du bouton
+     * @return
+     */
     private JButton creerBoutonNav(String label, Runnable action) {
         JButton btn = new JButton(label);
         btn.setFont(new Font("SansSerif", Font.BOLD, 14));

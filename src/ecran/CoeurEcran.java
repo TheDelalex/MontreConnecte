@@ -10,7 +10,7 @@ public class CoeurEcran implements Ecran, RepaintAware {
     private static final Color COULEUR_COEUR = new Color(220,  50,  80);
     private static final Color COULEUR_COEUR_ALT = new Color(255, 110, 130);
     private static final Color COULEUR_TEXTE = Color.WHITE;
-    private static final Color COULEUR_LABEL = new Color(190, 190, 190);
+    private static final Color COULEUR_LABEL = Color.BLACK;
     private static final int BPM_DEFAUT = 80;
 
     private int bpm = BPM_DEFAUT;
