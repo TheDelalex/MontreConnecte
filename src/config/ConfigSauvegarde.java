@@ -10,6 +10,7 @@ import montre.Montre;
 import java.awt.Color;
 import java.io.*;
 import java.nio.file.*;
+import java.util.Objects;
 import java.util.Properties;
 
 /**
@@ -34,6 +35,10 @@ public class ConfigSauvegarde {
     private static final String CLE_FOND_R = "fond.r";
     private static final String CLE_FOND_G = "fond.g";
     private static final String CLE_FOND_B = "fond.b";
+    private static final String IS_GRADIENT = "isgradient";
+    private static final String CLEF_FOND_R_2 = "fond.r.2";
+    private static final String CLEF_FOND_G_2 = "fond.g.2";
+    private static final String CLEF_FOND_B_2 = "fond.b.2";
     private static final String CLE_CADRE_R = "cadre.r";
     private static final String CLE_CADRE_G = "cadre.g";
     private static final String CLE_CADRE_B = "cadre.b";
@@ -57,6 +62,17 @@ public class ConfigSauvegarde {
         props.setProperty(CLE_FOND_R, String.valueOf(fond.getRed()));
         props.setProperty(CLE_FOND_G, String.valueOf(fond.getGreen()));
         props.setProperty(CLE_FOND_B, String.valueOf(fond.getBlue()));
+
+        if (montre.getFond().isGradient()) {
+            Color fond2 = montre.getFond().getCouleur2();
+            props.setProperty(IS_GRADIENT, "O");
+            props.setProperty(CLEF_FOND_R_2, String.valueOf(fond2.getRed()));
+            props.setProperty(CLEF_FOND_G_2, String.valueOf(fond2.getGreen()));
+            props.setProperty(CLEF_FOND_B_2, String.valueOf(fond2.getBlue()));
+        }
+        else {
+            props.setProperty(IS_GRADIENT, "N");
+        }
 
         // Couleur cadre
         Color cadre = montre.getForme().getCouleur();
@@ -115,8 +131,16 @@ public class ConfigSauvegarde {
         }
 
         // Couleur fond
-        Color fondCouleur = lireCouleur(props, CLE_FOND_R, CLE_FOND_G, CLE_FOND_B);
-        if (fondCouleur != null) montre.getFond().setCouleur(fondCouleur);
+        String isgradient = props.getProperty(IS_GRADIENT);
+        if (Objects.equals(isgradient, "O")) {
+            Color fondCouleur1 = lireCouleur(props, CLE_FOND_R, CLE_FOND_G, CLE_FOND_B);
+            Color fondCouleur2 = lireCouleur(props, CLEF_FOND_R_2, CLEF_FOND_G_2, CLEF_FOND_B_2);
+            if ((fondCouleur1 != null) && (fondCouleur2 != null)) montre.getFond().setGradient(fondCouleur1, fondCouleur2);
+        }
+        else {
+            Color fondCouleur = lireCouleur(props, CLE_FOND_R, CLE_FOND_G, CLE_FOND_B);
+            if (fondCouleur != null) montre.getFond().setCouleur(fondCouleur);
+        }
 
         // Couleur cadre
         Color cadreCouleur = lireCouleur(props, CLE_CADRE_R, CLE_CADRE_G, CLE_CADRE_B);
