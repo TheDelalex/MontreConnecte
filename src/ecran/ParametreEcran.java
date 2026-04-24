@@ -6,6 +6,7 @@ import montre.Montre;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.ArrayList;
 import java.util.Optional;
 
 public class ParametreEcran implements Ecran, RepaintAware {
@@ -31,6 +32,8 @@ public class ParametreEcran implements Ecran, RepaintAware {
             { Color.PINK, Color.MAGENTA},
     };
 
+    private final ArrayList<JCheckBox> checkboxes = new ArrayList<>();
+
     public ParametreEcran(Montre montre) {
         this.montre = montre;
         this.panel = construirePanel();
@@ -40,6 +43,16 @@ public class ParametreEcran implements Ecran, RepaintAware {
     @Override public String getTitre() { return "Paramètres"; }
     @Override public void dessiner(Graphics2D g2, Shape b) {}
     @Override public Optional<JPanel> getPanelInteractif() { return Optional.of(panel); }
+
+    @Override
+    public void onActivation() {
+        int i = 0;
+        for (Ecran e : montre.getEcrans()) {
+            if (e == this) continue;
+            checkboxes.get(i).setSelected(montre.estActif(e));
+            i++;
+        }
+    }
 
     /**
      * Méthode qui applique le paramètre choisi et le sauvegarde
@@ -227,6 +240,7 @@ public class ParametreEcran implements Ecran, RepaintAware {
             ConfigSauvegarde.sauvegarder(montre);
             repaint.run();
         });
+        checkboxes.add(checkbox); // On stocke la référence
         ligne.add(checkbox);
         return ligne;
     }
