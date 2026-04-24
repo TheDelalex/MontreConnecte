@@ -4,7 +4,7 @@ Cette application Java simule l'affichage et le comportement d'une montre connec
 # Comment lancer l'application ?
 A la racine du projet :  
 Compilation :`javac -d out src\config\*.java src\ecran\*.java src\ecran\rendu\*.java src\main\*.java src\montre\*.java src\ui\*.java`  
-Execution : `java -cp out _Main.Main`
+Execution : `java -cp out main.Main`
 
 Un dossier out sera créé, puis une compilation des fichiers sera faite.
 
