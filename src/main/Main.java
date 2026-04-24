@@ -1,11 +1,8 @@
 package main;
 
 import config.ConfigSauvegarde;
-import ecran.ChronoEcran;
-import ecran.CoeurEcran;
-import ecran.HeureEcran;
+import ecran.*;
 import ecran.HeureEcran.FormatHeure;
-import ecran.ParametreEcran;
 import montre.FondMontre;
 import montre.FormeMontre;
 import montre.Montre;
@@ -24,8 +21,13 @@ public class Main {
                 new FondMontre(Color.PINK)
         );
 
+        // Les lignes de code suivantes sont inutiles dans un cas réel
+        // mais comme ceci est une simulation, on a besoin de stocker l'objet
+        // pour changer les valeurs à la main.
         CoeurEcran coeur = new CoeurEcran();
+        BatterieEcran batterie = new BatterieEcran();
 
+        montre.ajouterEcran(batterie);
         montre.ajouterEcran(new HeureEcran(FormatHeure.H24, montre));
         montre.ajouterEcran(new ChronoEcran());
         montre.ajouterEcran(coeur);
@@ -41,6 +43,7 @@ public class Main {
             fenetre.getMontrePanel().rafraichir();
 
             new Timer(1000, e -> coeur.setBpm(60 + (int)(Math.random() * 80))).start();
+            new Timer(1000, e -> batterie.setNiveau(batterie.getNiveau()-1)).start();
         });
     }
 }

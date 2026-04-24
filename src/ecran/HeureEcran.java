@@ -13,16 +13,16 @@ import java.util.Optional;
 public class HeureEcran implements Ecran, RepaintAware {
 
     public enum FormatHeure {
-        H24          ("HH:mm",      "24h"),
-        H24_SECONDES ("HH:mm:ss",   "24h+s"),
-        H12          ("hh:mm a",    "12h"),
+        H24 ("HH:mm", "24h"),
+        H24_SECONDES ("HH:mm:ss", "24h+s"),
+        H12 ("hh:mm a", "12h"),
         H12_SECONDES ("hh:mm:ss a", "12h+s");
 
         public final String pattern;
         public final String label;
         FormatHeure(String pattern, String label) {
             this.pattern = pattern;
-            this.label   = label;
+            this.label = label;
         }
     }
 
@@ -34,7 +34,7 @@ public class HeureEcran implements Ecran, RepaintAware {
     private static final Color COULEUR_INACTIF = new Color(40, 40, 40, 200);
 
     private RenduHeure renduCourant;
-    private final RenduHeure renduDigital    = new RenduDigital();
+    private final RenduHeure renduDigital = new RenduDigital();
     private final RenduHeure renduAnalogique = new RenduAnalogique();
 
     private FormatHeure format;
@@ -42,11 +42,11 @@ public class HeureEcran implements Ecran, RepaintAware {
     private final Montre montre;
 
     private Runnable repaint = () -> {};
-    private Timer    timer   = null;
+    private Timer timer = null;
 
-    private final JPanel    panel;
-    private final JPanel    panelFormats;
-    private final JButton   btnBasculer;
+    private final JPanel panel;
+    private final JPanel panelFormats;
+    private final JButton btnBasculer;
     private final JButton[] btnsFormat = new JButton[FormatHeure.values().length];
 
     public HeureEcran(FormatHeure format, Montre montre) {

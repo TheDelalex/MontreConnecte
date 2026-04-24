@@ -24,20 +24,20 @@ public class ParametreEcran implements Ecran, RepaintAware {
 
     // Paires de couleurs pour les dégradés [couleur1, couleur2]
     private static final Color[][] GRADIENTS_FOND = {
-            { Color.BLUE,    Color.BLACK  },
+            { Color.BLUE, Color.BLACK  },
             { Color.MAGENTA, Color.BLUE   },
-            { Color.ORANGE,  Color.RED    },
-            { Color.CYAN,    Color.BLUE   },
-            { Color.PINK,    Color.MAGENTA},
+            { Color.ORANGE, Color.RED    },
+            { Color.CYAN, Color.BLUE   },
+            { Color.PINK, Color.MAGENTA},
     };
 
     public ParametreEcran(Montre montre) {
         this.montre = montre;
-        this.panel  = construirePanel();
+        this.panel = construirePanel();
     }
 
     @Override public void setRepaint(Runnable r) { this.repaint = r; }
-    @Override public String getTitre()           { return "Paramètres"; }
+    @Override public String getTitre() { return "Paramètres"; }
     @Override public void dessiner(Graphics2D g2, Shape b) {}
     @Override public Optional<JPanel> getPanelInteractif() { return Optional.of(panel); }
 
@@ -46,10 +46,6 @@ public class ParametreEcran implements Ecran, RepaintAware {
         ConfigSauvegarde.sauvegarder(montre);
         repaint.run();
     }
-
-    // ----------------------------------------------------------------
-    // Construction du panel
-    // ----------------------------------------------------------------
 
     private JPanel construirePanel() {
         JPanel contenu = new JPanel() {
@@ -133,10 +129,6 @@ public class ParametreEcran implements Ecran, RepaintAware {
         root.add(scroll);
         return root;
     }
-
-    // ----------------------------------------------------------------
-    // Composants
-    // ----------------------------------------------------------------
 
     private JLabel creerLabel(String texte) {
         JLabel l = new JLabel(texte);

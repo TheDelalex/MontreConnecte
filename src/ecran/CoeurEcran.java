@@ -38,7 +38,7 @@ public class CoeurEcran implements Ecran, RepaintAware {
         int zone    = Math.min(b.width, b.height);
 
         dessinerCoeur(g2, cx, cy - zone / 4, zone / 3);
-        dessinerBpm  (g2, cx, cy, zone);
+        dessinerBpm (g2, cx, cy, zone);
     }
 
     /**
