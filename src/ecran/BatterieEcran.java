@@ -14,7 +14,7 @@ import java.util.Optional;
  *  - L'affichage du niveau de la batterie
  */
 public class BatterieEcran implements Ecran, RepaintAware {
-    private int niveau;
+    private int niveau = 100; // On mets une valeur par défaut mais il faudra la retirer quand on sera sur une implémentation réel
     private Runnable repaint = () -> {};
 
     /**
@@ -144,13 +144,13 @@ public class BatterieEcran implements Ecran, RepaintAware {
         int taille = zone / 5;
         g2.setFont(new Font("SansSerif", Font.BOLD, taille));
         g2.setColor(Color.BLACK);
-        String valeur = String.valueOf(niveau) + "%";
+        String valeur = this.niveau + "%";
         FontMetrics fm = g2.getFontMetrics();
         g2.drawString(valeur, cx - fm.stringWidth(valeur)/2, cy + zone * 3 / 10);
     }
 
     public void setNiveau(int n) {
-        if (this.getNiveau() <= 0) {
+        if (this.niveau <= 0) {
             System.out.println("Batterie à 0%");
         }
         else {
