@@ -26,11 +26,12 @@ public class Main {
         // pour changer les valeurs à la main.
         CoeurEcran coeur = new CoeurEcran();
         BatterieEcran batterie = new BatterieEcran();
+        batterie.setNiveau(100);
 
-        montre.ajouterEcran(batterie);
         montre.ajouterEcran(new HeureEcran(FormatHeure.H24, montre));
         montre.ajouterEcran(new ChronoEcran());
         montre.ajouterEcran(coeur);
+        montre.ajouterEcran(batterie);
         montre.ajouterEcran(new ParametreEcran(montre));
 
         SwingUtilities.invokeLater(() -> {

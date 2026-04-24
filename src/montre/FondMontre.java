@@ -5,7 +5,7 @@ import java.awt.Color;
 /**
  * Décrit l'apparence du fond de la montre.
  * Actuellement : couleur unie.
- * Facilement extensible vers un dégradé ou une image.
+ * Facilement extensible
  */
 public class FondMontre {
 

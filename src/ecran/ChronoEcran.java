@@ -58,7 +58,7 @@ public class ChronoEcran implements Ecran, RepaintAware {
      */
     public void start() {
         if (running) return;
-        running      = true;
+        running = true;
         startInstant = Instant.now();
     }
 
@@ -67,7 +67,7 @@ public class ChronoEcran implements Ecran, RepaintAware {
      */
     public void pause() {
         if (!running) return;
-        running       = false;
+        running = false;
         tempsAccumule = tempsAccumule.plus(Duration.between(startInstant, Instant.now()));
     }
 
@@ -75,8 +75,8 @@ public class ChronoEcran implements Ecran, RepaintAware {
      * Reset le chronomètre
      */
     public void reset() {
-        running       = false;
-        startInstant  = null;
+        running = false;
+        startInstant = null;
         tempsAccumule = Duration.ZERO;
     }
 
@@ -130,8 +130,7 @@ public class ChronoEcran implements Ecran, RepaintAware {
      * @param zone zone d'ecriture
      */
     private void dessinerTemps(Graphics2D g2, int cx, int cy, int zone) {
-        String texte = String.format("%02d:%02d.%02d",
-                getMinutes(), getSecondes(), getCentisecondes());
+        String texte = String.format("%02d:%02d.%02d", getMinutes(), getSecondes(), getCentisecondes());
         int taille = Math.max(16, zone / 5);
 
         g2.setFont(new Font("SansSerif", Font.BOLD, taille));
@@ -144,12 +143,12 @@ public class ChronoEcran implements Ecran, RepaintAware {
      * Positionne les boutons start et reset
      * @param cx centre x
      * @param cy centre y
-     * @param zone zone d'ecriture
+     * @param zone zone d'écriture
      */
     private void positionnerBoutons(int cx, int cy, int zone) {
         int btnW = Math.max(50, zone / 5);
         int btnH = Math.max(22, zone / 9);
-        int esp  = zone / 12;
+        int esp = zone / 12;
         int btnY = cy + zone / 6;
 
         btnStartPause.setBounds(cx - btnW - esp / 2, btnY, btnW, btnH);
@@ -181,9 +180,9 @@ public class ChronoEcran implements Ecran, RepaintAware {
 
     /**
      * Crée un bouton
-     * @param label texte affiché dans le boutons
+     * @param label texte affiché dans le bouton
      * @param couleur couleur du bouton
-     * @return
+     * @return JButton représentant le bouton crée
      */
     private JButton creerBouton(String label, Color couleur) {
         JButton btn = new JButton(label);

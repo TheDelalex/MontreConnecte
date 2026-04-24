@@ -22,7 +22,7 @@ public class FormeMontre {
     }
 
     public Forme getForme() { return forme; }
-    public int getTaille()  { return taille; }
+    public int getTaille() { return taille; }
     public Color getCouleur() { return couleur; }
 
     public void setForme (Forme forme) { this.forme   = forme; }

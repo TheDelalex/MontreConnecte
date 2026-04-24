@@ -24,10 +24,10 @@ public class ParametreEcran implements Ecran, RepaintAware {
 
     // Paires de couleurs pour les dégradés [couleur1, couleur2]
     private static final Color[][] GRADIENTS_FOND = {
-            { Color.BLUE, Color.BLACK  },
-            { Color.MAGENTA, Color.BLUE   },
-            { Color.ORANGE, Color.RED    },
-            { Color.CYAN, Color.BLUE   },
+            { Color.BLUE, Color.BLACK },
+            { Color.MAGENTA, Color.BLUE },
+            { Color.ORANGE, Color.RED },
+            { Color.CYAN, Color.BLUE },
             { Color.PINK, Color.MAGENTA},
     };
 
@@ -41,12 +41,20 @@ public class ParametreEcran implements Ecran, RepaintAware {
     @Override public void dessiner(Graphics2D g2, Shape b) {}
     @Override public Optional<JPanel> getPanelInteractif() { return Optional.of(panel); }
 
+    /**
+     * Méthode qui applique le paramètre choisi et le sauvegarde
+     * @param action l'action à exécuter
+     */
     private void appliquerEtSauvegarder(Runnable action) {
         action.run();
         ConfigSauvegarde.sauvegarder(montre);
         repaint.run();
     }
 
+    /**
+     * Construis le panel accueillant tout les paramètres
+     * @return JPanel contenant chaque catégories des paramètres
+     */
     private JPanel construirePanel() {
         JPanel contenu = new JPanel() {
             @Override
@@ -61,7 +69,7 @@ public class ParametreEcran implements Ecran, RepaintAware {
         contenu.setLayout(new BoxLayout(contenu, BoxLayout.Y_AXIS));
         contenu.setOpaque(false);
 
-        // --- Boîtier ---
+        // Boîtier
         contenu.add(creerLabel("BOÎTIER"));
 
         JPanel ligneForme = new JPanel(new FlowLayout(FlowLayout.CENTER));
@@ -90,14 +98,14 @@ public class ParametreEcran implements Ecran, RepaintAware {
         contenu.add(creerLabel("Cadre"));
         contenu.add(creerLigneCouleurs(COULEURS_CADRE, true));
 
-        // --- Écrans actifs ---
+        // Écrans actifs
         contenu.add(creerLabel("ÉCRANS ACTIFS"));
         for (Ecran e : montre.getEcrans()) {
             if (e == this) continue;
             contenu.add(creerLigneToggle(e));
         }
 
-        // --- Scroll ---
+        // Scroll
         JScrollPane scroll = new JScrollPane(contenu,
                 JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
                 JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
@@ -107,21 +115,21 @@ public class ParametreEcran implements Ecran, RepaintAware {
         scroll.getVerticalScrollBar().setPreferredSize(new Dimension(4, 0));
         scroll.getVerticalScrollBar().setUnitIncrement(12);
 
-        // --- Root avec doLayout inscrit dans le cercle ---
+        // Root avec doLayout inscrit dans le cercle
         JPanel root = new JPanel(null) {
             @Override
             public void doLayout() {
-                int w        = getWidth();
-                int h        = getHeight();
-                int r        = Math.min(w, h) / 2;
+                int w = getWidth();
+                int h = getHeight();
+                int r = Math.min(w, h) / 2;
                 int contenuW = (int)(w * 0.65);
-                int demi     = contenuW / 2;
-                int d        = (int) Math.sqrt(Math.max(0, (long)r*r - (long)demi*demi));
-                int offsetY  = r - d + 6;
-                int x              = (w - contenuW) / 2;
-                int hauteurDispo   = h - offsetY * 2;
+                int demi = contenuW / 2;
+                int d = (int) Math.sqrt(Math.max(0, (long)r*r - (long)demi*demi));
+                int offsetY = r - d + 6;
+                int x = (w - contenuW) / 2;
+                int hauteurDispo = h - offsetY * 2;
                 int hauteurContenu = Math.min(contenu.getPreferredSize().height, hauteurDispo);
-                int y              = offsetY + (hauteurDispo - hauteurContenu) / 2;
+                int y = offsetY + (hauteurDispo - hauteurContenu) / 2;
                 scroll.setBounds(x, y, contenuW, hauteurContenu);
             }
         };
@@ -130,6 +138,11 @@ public class ParametreEcran implements Ecran, RepaintAware {
         return root;
     }
 
+    /**
+     * Crée un label
+     * @param texte
+     * @return JLabel
+     */
     private JLabel creerLabel(String texte) {
         JLabel l = new JLabel(texte);
         l.setFont(new Font("SansSerif", Font.BOLD, 11));
@@ -139,6 +152,12 @@ public class ParametreEcran implements Ecran, RepaintAware {
         return l;
     }
 
+    /**
+     * Crée une ligne avec des éléments carrés possédant des couleurs
+     * @param couleurs la liste de couleur à afficher
+     * @param cadre si la ligne concerne le cadre de la montre ou non
+     * @return JPanel représantant la ligne de couleurs
+     */
     private JPanel creerLigneCouleurs(Color[] couleurs, boolean cadre) {
         JPanel ligne = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 2));
         ligne.setOpaque(false);
@@ -157,6 +176,10 @@ public class ParametreEcran implements Ecran, RepaintAware {
         return ligne;
     }
 
+    /**
+     * Crée une ligne avec des éléments carrés possédant des couleurs gradient
+     * @return JPanel représentant la ligne de couleurs gradient
+     */
     private JPanel creerLigneGradients() {
         JPanel ligne = new JPanel(new FlowLayout(FlowLayout.CENTER, 4, 2));
         ligne.setOpaque(false);
@@ -182,6 +205,11 @@ public class ParametreEcran implements Ecran, RepaintAware {
         return ligne;
     }
 
+    /**
+     * Crée une ligne d'élément avec des checkbox
+     * @param ecran l'écran avec sa checkbox associé
+     * @return JPanel représentant la ligne
+     */
     private JPanel creerLigneToggle(Ecran ecran) {
         JPanel ligne = new JPanel(new FlowLayout(FlowLayout.CENTER));
         ligne.setOpaque(false);
@@ -195,11 +223,10 @@ public class ParametreEcran implements Ecran, RepaintAware {
         checkbox.setFocusable(false);
         checkbox.addActionListener(e -> {
             if (montre.estActif(ecran)) montre.desactiverEcran(ecran);
-            else                        montre.activerEcran(ecran);
+            else montre.activerEcran(ecran);
             ConfigSauvegarde.sauvegarder(montre);
             repaint.run();
         });
-
         ligne.add(checkbox);
         return ligne;
     }

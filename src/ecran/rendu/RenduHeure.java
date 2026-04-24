@@ -6,7 +6,7 @@ import java.awt.*;
 import java.time.LocalTime;
 
 /**
- * Stratégie de rendu pour HeureEcran.
+ * Interface de rendu pour HeureEcran
  *
  * Pour ajouter un nouveau style d'affichage (rétro, binaire, etc.),
  * il suffit d'implémenter cette interface — HeureEcran n'a pas besoin d'être modifié.

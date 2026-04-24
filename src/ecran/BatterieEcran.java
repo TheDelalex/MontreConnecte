@@ -5,13 +5,23 @@ import java.awt.*;
 import java.awt.geom.Path2D;
 import java.util.Optional;
 
+/**
+ * Ecran Batterie
+ *
+ * Regroupe :
+ *  - Le niveau de la batterie
+ *  - L'affichage du logo de la batterie
+ *  - L'affichage du niveau de la batterie
+ */
 public class BatterieEcran implements Ecran, RepaintAware {
     private int niveau;
     private Runnable repaint = () -> {};
 
-    public BatterieEcran() {
-        this.niveau = 10;
-    }
+    /**
+     * Constructeur.
+     * Dans un cas réel, ce constructeur devra récupérer la batterie de la montre
+     */
+    public BatterieEcran() {}
 
     @Override
     public String getTitre() {
@@ -21,9 +31,9 @@ public class BatterieEcran implements Ecran, RepaintAware {
     @Override
     public void dessiner(Graphics2D g2, Shape boitier) {
         Rectangle b = boitier.getBounds();
-        int cx      = b.width  / 2;
-        int cy      = b.height / 2;
-        int zone    = Math.min(b.width, b.height);
+        int cx = b.width  / 2;
+        int cy = b.height / 2;
+        int zone = Math.min(b.width, b.height);
 
         dessinerBatterie(g2, cx, cy - zone / 4, zone / 3);
         dessinerNiveauBatterie(g2, cx, cy, zone);
@@ -54,6 +64,14 @@ public class BatterieEcran implements Ecran, RepaintAware {
         Ecran.super.onSuppression();
     }
 
+    /**
+     * Méthode qui dessine le logo de la batterie. Elle délégue la partie de ces tâches
+     * à d'autre méthode
+     * @param g2 contexte graphique
+     * @param cx centre x
+     * @param topY top y
+     * @param size taille
+     */
     private void dessinerBatterie(Graphics2D g2, int cx, int topY, int size) {
         g2.setStroke(new BasicStroke(size * 0.04f, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
 
@@ -73,6 +91,13 @@ public class BatterieEcran implements Ecran, RepaintAware {
         g2.draw(embout);
     }
 
+    /**
+     * Construis le corps de la batterie, c'est-à-dire le tracé
+     * @param cx centre x
+     * @param topY top y
+     * @param size taille
+     * @return Path2D représentant le tracé du corps de la batterie
+     */
     private Path2D construireCorps(int cx, int topY, int size) {
         int corpW = (int)(size * 0.55);
         int corpH = (int)(size * 1.0);
@@ -87,6 +112,13 @@ public class BatterieEcran implements Ecran, RepaintAware {
         return p;
     }
 
+    /**
+     * Construis le tracé de l'embout du logo de la batterie
+     * @param cx centre x
+     * @param topY top y
+     * @param size taille
+     * @return le tracé de l'embout du logo
+     */
     private Path2D construireEmbout(int cx, int topY, int size) {
         int emboutW = (int)(size * 0.22);
         int emboutH = (int)(size * 0.1);
@@ -101,6 +133,13 @@ public class BatterieEcran implements Ecran, RepaintAware {
         return p;
     }
 
+    /**
+     * Dessine le texte représentant le niveau de la batterie
+     * @param g2 contexte graphique
+     * @param cx centre x
+     * @param cy centre y
+     * @param zone zone
+     */
     private void dessinerNiveauBatterie(Graphics2D g2, int cx, int cy, int zone) {
         int taille = zone / 5;
         g2.setFont(new Font("SansSerif", Font.BOLD, taille));

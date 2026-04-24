@@ -18,6 +18,8 @@ import java.util.Properties;
  *
  * Sauvegarde et restaure les paramètres d'apparence dans un fichier
  * "config.txt" au format clé=valeur
+ * Utilisation du type Properties, utile pour associer des clefs à des valeurs
+ * au sein d'un fichier.
  *
  * Seuls les paramètres d'apparence sont persistés :
  *   - forme du boîtier (ROND / CARRE)
@@ -27,7 +29,6 @@ import java.util.Properties;
  *   - écrans désactivés (liste de titres séparés par des virgules)
  */
 public class ConfigSauvegarde {
-
     private static final String FICHIER = "config.txt";
 
     // Clés utilisées dans le fichier
@@ -58,11 +59,14 @@ public class ConfigSauvegarde {
         props.setProperty(CLE_FORME, montre.getForme().getForme().name());
 
         // Couleur fond
+        // On prend le RGB, dans le cas où nous avons des couleurs qui n'existe pas
+        // dans les constantes de Color
         Color fond = montre.getFond().getCouleur();
         props.setProperty(CLE_FOND_R, String.valueOf(fond.getRed()));
         props.setProperty(CLE_FOND_G, String.valueOf(fond.getGreen()));
         props.setProperty(CLE_FOND_B, String.valueOf(fond.getBlue()));
 
+        // Si couleur fond est gradient
         if (montre.getFond().isGradient()) {
             Color fond2 = montre.getFond().getCouleur2();
             props.setProperty(IS_GRADIENT, "O");
@@ -98,6 +102,7 @@ public class ConfigSauvegarde {
         }
         props.setProperty(CLE_ECRANS_INACTIFS, inactifs.toString());
 
+        // on écrit dans le fichier
         try (Writer w = Files.newBufferedWriter(Path.of(FICHIER))) {
             props.store(w, "Configuration de la montre connectée");
         } catch (IOException ex) {

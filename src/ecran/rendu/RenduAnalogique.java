@@ -13,8 +13,8 @@ public class RenduAnalogique implements RenduHeure {
     @Override
     public void dessiner(Graphics2D g2, Shape boitier, LocalTime heure, FormatHeure format) {
         Rectangle b = boitier.getBounds();
-        int cx = b.width  / 2;
-        int cy = b.height / 2;
+        int cx = b.width / 2; // Centre x
+        int cy = b.height / 2; // Centre y
         int rayon = Math.min(b.width, b.height) / 2 - 10;
 
         int h = heure.getHour() % 12;
